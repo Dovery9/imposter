@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Imposter</title>
+<meta name="claude:search" content="Imposter ist ein Partyspiel für 3 bis 12 Personen an einem Handy. Jeder sieht geheim ein Wort, nur der Imposter nicht, danach wird diskutiert und aufgelöst.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eceafb;--card:#fff;--ink:#1d1740;--soft:#5d577d;--acc:#4a35d6;--on:#fff;--bad:#c4214e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17123a;--card:#251e55;--ink:#f3f1ff;--soft:#b4aede;--acc:#ffd84d;--on:#1d1740;--bad:#ff7a9c;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#17123a;--card:#251e55;--ink:#f3f1ff;--soft:#b4aede;--acc:#ffd84d;--on:#1d1740;--bad:#ff7a9c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 'Bricolage Grotesque',system-ui,sans-serif}
+main{max-width:26rem;margin:0 auto;padding:24px 20px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:3rem;line-height:1;margin:0;font-weight:800}
+h2{font-size:1.8rem;margin:0}
+p{margin:0;color:var(--soft)}
+label{font-weight:600;display:flex;flex-direction:column;gap:6px}
+textarea,select{font:inherit;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:12px;padding:12px;width:100%}
+button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:16px;background:var(--acc);color:var(--on);cursor:pointer}
+button:disabled{opacity:.35}
+:focus-visible{outline:3px solid var(--bad);outline-offset:2px}
+.secret{min-height:18rem;background:var(--card);color:var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.secret b{font-size:2.4rem;line-height:1.1;overflow-wrap:anywhere}
+.bad{color:var(--bad)}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+legend{font-weight:600;margin-bottom:6px}
+fieldset label{flex-direction:row;align-items:center;background:var(--card);border-radius:12px;padding:10px;font-size:.95rem}
+input{accent-color:var(--acc);width:20px;height:20px;flex:none}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const W={
+'Einfache Wörter':`Haus:Kredit,Baum:Ringe,Auto:Freiheit,Ball:Luft,Tisch:Runde,Stuhl:Vorsitz,Bett:Fluss,Tür:Klinke,Fenster:Zeit,Buch:Rücken,Lampe:Fieber,Uhr:Sand,Schuh:Größe,Hut:Zauberer,Brille:Nase,Schlüssel:Erfolg,Löffel:Ohren,Gabel:Weg,Messer:Schneide,Teller:Fliegen,Glas:Scherben,Flasche:Post,Tasche:Geld,Koffer:Fernweh,Stift:Kappe,Papier:Tiger,Schere:Krebs,Kerze:Wunsch,Spiegel:Wahrheit,Kissen:Schlacht,Decke:Höhle,Teppich:Fliegen,Treppe:Stufen,Dach:Schaden,Garten:Zwerg,Blume:Sprache,Sonne:Brand,Mond:Ebbe,Stern:Restaurant,Wolke:Sieben,Regen:Bogen,Schnee:Flocke,Feuer:Alarm,Wasser:Waage,Brücke:Zahn,Straße:Feger,Zug:Schach,Schiff:Taufe,Fahrrad:Kette,Puppe:Faden`,
+'Spicy':`Kondom:Vorsorge,Handschellen:Schlüssel,Stripclub:Kleingeld,One-Night-Stand:Frühstück,Tinder:Daumen,Dessous:Spitze,Knutschfleck:Schal,Walk of Shame:Morgensonne,Sexting:Akku,Affäre:Kalender,Dreier:Mathematik,Vibrator:Batterie,Peitsche:Zirkus,Augenbinde:Vertrauen,Whirlpool:Blubbern,Massageöl:Flecken,Nacktbaden:Mondschein,FKK:Sonnenbrand,Flirt:Blick,Zungenkuss:Kaugummi,Quickie:Stoppuhr,Rollenspiel:Kostüm,Poledance:Muskelkater,Bikinizone:Wachs,Morgenlatte:Wecker,G-Punkt:Schatzsuche,Kamasutra:Gelenke,Viagra:Geduld,Bordell:Laterne,Nacktfoto:Cloud,Exfreund:Löschtaste,Friends with Benefits:Kleingedrucktes,Vorspiel:Orchester,Höhepunkt:Gipfel,Jungfrau:Sternzeichen,Sugardaddy:Kontoauszug,OnlyFans:Abo,Schwiegermutter erwischt:Schrank,Kater:Rollmops,Filmriss:Puzzle,Flaschendrehen:Zufall,Strip-Poker:Pechsträhne,Wet-T-Shirt:Gießkanne,Lapdance:Sitzplatz,Anmachspruch:Augenrollen,Stöhnen:Nachbarn,Spanner:Fernglas,Seitensprung:Turnschuh,Löffelchen:Besteck,Gleitgel:Rutschbahn`,
+'Marken':`Nike:Göttin,Apple:Garage,Coca-Cola:Weihnachten,Adidas:Streifen,Puma:Sprung,McDonald's:Bogen,Burger King:Krone,Lego:Barfuß,Ikea:Inbus,Aldi:Brüder,Lidl:Schwabe,Rewe:Genossenschaft,dm:Drogist,Haribo:Bonn,Milka:Lila,Nutella:Glas,Red Bull:Stratosphäre,Fanta:Orange,Samsung:Südkorea,Sony:Walkman,Nintendo:Spielkarten,PlayStation:Dreieck,Google:Zahl,YouTube:Zoo,Netflix:Videothek,Amazon:Fluss,TikTok:Hochkant,Instagram:Quadrat,WhatsApp:Haken,Spotify:Jahresrückblick,BMW:Propeller,Mercedes:Stern,Audi:Ringe,Porsche:Stuttgart,VW:Käfer,Ferrari:Pferd,Tesla:Erfinder,Gucci:Florenz,Louis Vuitton:Koffer,Rolex:Krone,H&M:Schweden,Zara:Spanien,Levi's:Goldgräber,Nivea:Blechdose,Tempo:Schnupfen,Tesa:Riss,Pringles:Röhre,Oreo:Drehen,Ritter Sport:Quadrat,Starbucks:Meerjungfrau`,
+'Alltag':`Einkaufen:Zettel,Schulweg:Abkürzung,Zähneputzen:Sanduhr,Duschen:Gesang,Frühstück:Krümel,Wecker stellen:Optimismus,Stau:Gasse,Busfahren:Haltewunsch,Wäsche waschen:Einzelsocke,Bügeln:Falte,Staubsaugen:Haustier,Müll rausbringen:Kalender,Kochen:Anbrennen,Abwasch:Schaum,Arbeiten:Montag,Pause:Automat,Feierabend:Jogginghose,Fernsehen:Ritze,Zocken:Lobby,Sport:Vorsatz,Spazierengehen:Schritte,Gassi gehen:Beutel,Telefonieren:Funkloch,Passwort vergessen:Geburtsname,Handy laden:Kabel,Parken:Scheibe,Tanken:Säule,Schlafen:Schafe,Aufstehen:Schlummern,Anziehen:Spiegel,Haare föhnen:Lärm,Rasieren:Schaum,Schminken:Tutorial,Online bestellen:Nachbar,Paket abholen:Zettel im Briefkasten,Arzttermin:Wartezimmer,Geburtstag:Erinnerung,Grillen:Glut,Party:Küche,Urlaub planen:Tabs,Hausaufgaben:Ausrede,Rechnung bezahlen:Frist,Aufräumen:Besuch,Kaffee trinken:Satz,Mittagsschlaf:Verwirrung,Aufzug fahren:Schweigen,Schlange stehen:Geduld,Blumen gießen:Urlaubsvertretung,Umzug:Pizza,Pfand wegbringen:Bon`,
+'Tiere & Natur':`Hund:Postbote,Katze:Karton,Pferd:Stärke,Kuh:Lila,Schwein:Glück,Schaf:Zählen,Huhn:Henne und Ei,Hamster:Vorrat,Kaninchen:Zylinder,Papagei:Pirat,Goldfisch:Gedächtnis,Löwe:Mähne,Elefant:Porzellan,Giraffe:Überblick,Zebra:Übergang,Affe:Zirkus,Bär:Börse,Wolf:Vollmond,Fuchs:Schlauheit,Igel:Herbst,Eichhörnchen:Versteck,Eule:Brillen,Adler:Wappen,Pinguin:Frack,Delfin:Sonar,Hai:Kredit,Wal:Gesang,Krake:Tinte,Frosch:Prinz,Schlange:Apfel,Krokodil:Tränen,Schildkröte:Panzer,Biene:Tanz,Ameise:Teamarbeit,Spinne:Netz,Schmetterling:Bauch,Mücke:Nacht,Wald:Echo,Ozean:Tiefe,Berg:Kette,Wüste:Spiegelung,Vulkan:Asche,Wasserfall:Gischt,Insel:Palme,Gletscher:Geduld,Höhle:Tropfen,Dschungel:Liane,Gewitter:Zählen,Regenbogen:Gold,Kaktus:Umarmung`,
+'Wissen & Schule':`Mathe:Unbekannte,Deutsch:Komma,Englisch:Vokabelheft,Geschichte:Jahreszahl,Erdkunde:Atlas,Biologie:Frosch,Physik:Apfel,Chemie:Knall,Sportunterricht:Beutel,Kunst:Wasserglas,Musik:Blockflöte,Tafel:Schwamm,Kreide:Quietschen,Zeugnis:Unterschrift,Klassenarbeit:Spickzettel,Abitur:Streich,Universität:Mensa,Pausenhof:Gong,Klassenfahrt:Stockbett,Lineal:Kante,Zirkel:Stich,Taschenrechner:Batterie,Atlas:Schultern,Globus:Drehung,Mikroskop:Zwiebel,Teleskop:Nacht,Planet:Umlauf,Schwerkraft:Apfel,Atom:Kern,DNA:Leiter,Dinosaurier:Knochen,Pyramide:Spitze,Ritter:Rüstung,Römer:Straßen,Mittelalter:Burg,Mauerfall:Trabi,Mondlandung:Fußabdruck,Alphabet:Suppe,Bruchrechnen:Kuchen,Prozent:Rabatt,Photosynthese:Balkon,Evolution:Schnabel,Elektrizität:Drachen,Magnet:Kühlschrank,Thermometer:Fieber,Kompass:Orientierung,Lexikon:Regalmeter,Referat:Zittern,Nachsitzen:Uhr,Hitzefrei:Zeiger`,
+'Influencer':`MrBeast:Preisgeld,PewDiePie:Schweden,Khaby Lame:Schweigen,Charli D'Amelio:Tanz,Kim Kardashian:Familie,Kylie Jenner:Lippen,Taylor Swift:Armbänder,Cristiano Ronaldo:Jubel,Lionel Messi:Rosario,Elon Musk:Rakete,Dwayne Johnson:Augenbraue,Billie Eilish:Flüstern,Justin Bieber:Frisur,Selena Gomez:Kosmetik,Zendaya:Spinnennetz,Rihanna:Regenschirm,Beyoncé:Bienen,Ed Sheeran:Rotschopf,Heidi Klum:Halloween,Dieter Bohlen:Sprüche,Stefan Raab:Wok,Thomas Gottschalk:Gummibärchen,Günther Jauch:Telefonjoker,Helene Fischer:Akrobatik,Shirin David:Fitnessstudio,Apache 207:Roller,Capital Bra:Pizza,Gronkh:Klötzchen,MontanaBlack:Buxtehude,Trymacs:Hamburg,Knossi:Krone,Papaplatte:Reaktion,Rezo:Haarfarbe,Julien Bam:Aachen,Dagi Bee:Schminke,Bibi:Badeschaum,Pamela Reif:Matte,Younes Zarou:Trickfoto,Lisa und Lena:Zwillinge,Unge:Madeira,Paluten:Schwein,GermanLetsPlay:Freedom,Julienco:Ex-Paar,Simon Desue:Streich,ApoRed:Deo,Twenty4tim:Glitzer,Jake Paul:Boxring,Logan Paul:Trinkflasche,IShowSpeed:Salto,Kai Cenat:Dauerstream`,
+'Berufe':`Arzt:Handschrift,Lehrer:Ferien,Polizist:Mütze,Feuerwehrmann:Stange,Bäcker:Nacht,Metzger:Scheibe,Koch:Haube,Kellner:Tablett,Friseur:Smalltalk,Gärtner:Mörder,Maler:Leiter,Maurer:Lot,Schreiner:Späne,Elektriker:Sicherung,Klempner:Notdienst,Mechaniker:Ölfleck,Pilot:Durchsage,Flugbegleiter:Gestik,Lokführer:Kindheitstraum,Busfahrer:Gruß,Kapitän:Mütze,Astronaut:Schweben,Richter:Hammer,Anwalt:Paragraf,Buchhalter:Beleg,Banker:Zins,Programmierer:Semikolon,Designer:Farbfächer,Fotograf:Lächeln,Journalist:Quelle,Schauspieler:Klappe,Sänger:Halsbonbon,Zauberer:Ärmel,Clown:Nase,Bauer:Wetter,Förster:Hochsitz,Tierarzt:Maulkorb,Zahnarzt:Bohrer,Apotheker:Beipackzettel,Krankenpfleger:Schicht,Erzieher:Lautstärke,Postbote:Hund,Müllwerker:Morgengrauen,Schornsteinfeger:Glück,Florist:Valentinstag,Detektiv:Lupe,Bademeister:Pfeife,DJ:Wunschlied,Imker:Rauch,Bestatter:Stille`,
+'Orte':`Schwimmbad:Chlor,Flughafen:Band,Zoo:Gehege,Kino:Armlehne,Schule:Gong,Supermarkt:Trennstab,Bahnhof:Verspätung,Krankenhaus:Kittel,Restaurant:Trinkgeld,Café:Laptop,Bibliothek:Flüstern,Museum:Absperrung,Theater:Vorhang,Zirkus:Zelt,Freizeitpark:Körpergröße,Spielplatz:Sand,Park:Bank,Strand:Handtuch,Campingplatz:Hering,Hotel:Buffet,Kirche:Echo,Friedhof:Gießkanne,Rathaus:Nummer,Gefängnis:Gitter,Polizeiwache:Protokoll,Feuerwache:Schlauch,Tankstelle:Nachtschalter,Werkstatt:Hebebühne,Bauernhof:Gummistiefel,Baustelle:Helm,Fitnessstudio:Vertrag,Stadion:Welle,Disco:Stempel,Bar:Deckel,Casino:Fensterlos,Bank:Schalter,Apotheke:Notdienst,Friseursalon:Umhang,Baumarkt:Samstag,Möbelhaus:Rundweg,Weihnachtsmarkt:Pfandtasse,Autobahnraststätte:Bon,Parkhaus:Etage,Leuchtturm:Einsamkeit,Schloss:Schlüssel,Sauna:Aufguss,Eisdiele:Kugel,Kindergarten:Hausschuhe,U-Bahn:Rolltreppe,Waschsalon:Münzen`,
+'Lebensmittel':`Brot:Spiele,Pizza:Karton,Pasta:Italien,Reis:Hochzeit,Kartoffel:Keller,Tomate:Blamage,Gurke:Augen,Karotte:Schneemann,Zwiebel:Tränen,Knoblauch:Vampir,Paprika:Ampel,Salat:Durcheinander,Apfel:Sündenfall,Banane:Ausrutscher,Erdbeere:Feld,Orange:Schale,Zitrone:Gesicht,Kirsche:Paar,Ananas:Hawaii,Wassermelone:Kerne,Milch:Mädchenrechnung,Käse:Löcher,Butter:Brotseite,Joghurt:Deckel,Ei:Kolumbus,Wurst:Zipfel,Schnitzel:Jagd,Döner:Alles,Burger:Stapel,Pommes:Schranke,Sushi:Matte,Suppe:Haar,Brezel:Knoten,Brötchen:Verdienen,Croissant:Halbmond,Pfannkuchen:Wenden,Waffel:Herzen,Kuchen:Krümel,Schokolade:Seite,Eis:Kopfschmerz,Gummibärchen:Farben,Chips:Knistern,Popcorn:Spannung,Honig:Bart,Marmelade:Oma,Senf:Meinung,Ketchup:Flecken,Salz:Aberglaube,Zucker:Watte,Kaugummi:Schuhsohle`};
+const M={
+'Einfache Wörter':`Zahnbürste:Borsten,Seife:Blase,Handtuch:Werfen,Kamm:Läuse,Sofa:Ritze,Schrank:Versteck,Regal:Staub,Herd:Heimat,Kühlschrank:Licht,Toaster:Sprung,Tasse:Henkel,Topf:Deckel,Pfanne:Antihaft,Eimer:Liste,Besen:Hexe,Leiter:Unglück,Hammer:Daumen,Nagel:Lack,Säge:Zauberer,Seil:Ziehen,Zelt:Heringe,Regenschirm:Vergessen,Rucksack:Wandern,Handschuh:Fehde,Socke:Verschwinden,Hose:Bügel,Jacke:Garderobe,Mütze:Bommel,Schal:Fan,Ring:Versprechen,Kette:Glied,Münze:Wurf,Brief:Marke,Zeitung:Ente,Telefon:Schnur,Radio:Antenne,Kamera:Lächeln,Computer:Maus,Drachen:Herbst,Luftballon:Helium,Geschenk:Schleife,Zaun:Latte,Briefkasten:Werbung,Klingel:Streich,Schaukel:Schwung,Rutsche:Po,Roller:Trittbrett,Bus:Haltestelle,Flugzeug:Kondensstreifen,Ampel:Männchen`,
+'Spicy':`Blind Date:Erkennungszeichen,Speeddating:Glocke,Ghosting:Funkstille,Korb:Flechten,Eifersucht:Handy,Fremdgehen:Parfüm,Liebesbrief:Tinte,Heiratsantrag:Knie,Junggesellenabschied:Bauchladen,Hochzeitsnacht:Müdigkeit,Kuschelrock:Kassette,Stringtanga:Zahnseide,Push-up-BH:Versprechen,Boxershorts:Muster,Sixpack:Waschbrett,Dekolleté:Blickrichtung,Knackpo:Kniebeugen,Brusthaar:Goldkettchen,Intimrasur:Pflaster,Tattoo am Po:Jugendsünde,Piercing:Metalldetektor,Schlafzimmerblick:Lider,Dirty Talk:Dialekt,Fußfetisch:Socken,Domina:Stiefel,Latex:Talkum,Sexshop:Sonnenbrille,Pornostar:Künstlername,Stripper:Klettverschluss,Liebesschaukel:Dübel,Wasserbett:Seekrankheit,Spiegeldecke:Überblick,Rücksitz:Beschlagen,Umkleidekabine:Vorhang,Mile High Club:Turbulenzen,Stundenhotel:Parkuhr,Swingerclub:Badelatschen,Tantra:Atmen,Aphrodisiakum:Austern,Pille danach:Apotheke,Schwangerschaftstest:Striche,Besoffene SMS:Reue,Trinkspiel:Würfel,Tequila:Salz,Absturz:Gedächtnis,Türsteher:Liste,Schnarchen:Sofa,Ex-Sex:Rückfall,Kleiner Mann:Ego,Nippelblitzer:Livesendung`,
+'Marken':`Microsoft:Fenster,Intel:Jingle,Canon:Auslöser,Philips:Glühlampe,Bosch:Zündkerze,Siemens:Telegraf,Miele:Langlebigkeit,Dyson:Beutellos,Vorwerk:Vertreter,WMF:Besteck,Tupperware:Party,Playmobil:Lächeln,Barbie:Pink,Hot Wheels:Looping,Monopoly:Familienstreit,Ravensburger:Dreieck,Steiff:Knopf,Birkenstock:Kork,Crocs:Löcher,Converse:Basketball,Vans:Skateboard,Reebok:Aerobic,Jack Wolfskin:Pfote,The North Face:Gipfel,Zalando:Schrei,Deichmann:Karton,MediaMarkt:Geiz,Kaufland:Großeinkauf,Penny:Münze,Netto:Hund,Edeka:Liebe,Rossmann:Fotostation,Subway:Soße,KFC:Eimer,Domino's:Würfel,Nespresso:Kapsel,Pepsi:Geschmackstest,Sprite:Klarheit,Monster Energy:Kralle,Jägermeister:Hirsch,Heineken:Grün,Kinder Überraschung:Schütteln,Toblerone:Berg,Twix:Links,Snickers:Diva,Maggi:Fläschchen,Langnese:Herz,DHL:Gelb,Lufthansa:Kranich,Shell:Muschel`,
+'Alltag':`Niesen:Gesundheit,Gähnen:Ansteckung,Schluckauf:Erschrecken,Verschlafen:Panik,Händewaschen:Liedlänge,Bett machen:Zipfel,Fenster putzen:Schlieren,Rasen mähen:Sonntag,Schneeschippen:Morgengrauen,Kehrwoche:Schwaben,Steuererklärung:Schuhkarton,Homeoffice:Jogginghose,Videokonferenz:Stummschalten,E-Mails lesen:Spam,Überstunden:Pizzakarton,Gehaltsgespräch:Herzklopfen,Bewerbung:Lücke,Elternabend:Kinderstühle,Familienfeier:Politik,Smalltalk:Wetter,Verabschieden:Türrahmen,Selfie:Armlänge,Gruppenchat:Stummschaltung,Sprachnachricht:Podcast,WLAN-Ausfall:Neustart,Update installieren:Später,Serienabend:Nachfrage,Lesen:Eselsohr,Joggen:Seitenstechen,Yoga:Matte,Wandern:Blasen,Radfahren:Gegenwind,Picknick:Ameisen,Flohmarkt:Feilschen,Kassenbon:Länge,Geld abheben:Geheimzahl,Werkstatttermin:Leihwagen,TÜV:Plakette,Reifenwechsel:Ostern,Eis kratzen:Karte,Blitzer:Foto,Verspätung:Ausrede,Schlüssel suchen:Kühlschrank,Fernbedienung suchen:Sofa,Kindergeburtstag:Topfschlagen,Kuchen backen:Stäbchen,Einschlafen:Gedankenkarussell,Wetterbericht:Irrtum,Gute Vorsätze:Februar,Frühjahrsputz:Fundstücke`,
+'Tiere & Natur':`Tiger:Tankstelle,Panda:Diät,Koala:Nickerchen,Känguru:Beutel,Kamel:Nadelöhr,Nashorn:Dickkopf,Nilpferd:Gähnen,Gorilla:Brustkorb,Faultier:Zeitlupe,Waschbär:Maske,Dachs:Bau,Hirsch:Geweih,Reh:Scheinwerfer,Wildschwein:Rotte,Maulwurf:Hügel,Fledermaus:Kopfüber,Ratte:Schiff,Meerschweinchen:Quieken,Esel:Brücke,Ziege:Meckern,Gans:Haut,Ente:Falschmeldung,Schwan:Tretboot,Storch:Lieferung,Flamingo:Einbein,Pfau:Eitelkeit,Specht:Kopfschmerz,Rabe:Diebstahl,Taube:Frieden,Möwe:Pommes,Qualle:Brennen,Krabbe:Seitwärts,Seepferdchen:Schwimmabzeichen,Schnecke:Schleim,Regenwurm:Angeln,Marienkäfer:Punkte,Libelle:Teich,Skorpion:Sternzeichen,Chamäleon:Anpassung,Fluss:Mündung,See:Ungeheuer,Meer:Muschelrauschen,Wiese:Heuschnupfen,Moor:Versinken,Korallenriff:Bleiche,Eisberg:Spitze,Lawine:Stille,Erdbeben:Skala,Tornado:Trichter,Pilz:Glück`};
+for(const k in M)W[k]+=','+M[k];
+const N={
+'Wissen & Schule':`Grammatik:Fall,Diktat:Rotstift,Gedicht:Reim,Bibliothek:Ausweis,Hausmeister:Schlüsselbund,Schultasche:Rücken,Füller:Patrone,Tintenkiller:Zauberei,Geodreieck:Winkel,Schere im Werkunterricht:Linkshänder,Vulkanausbruch:Backpulver,Sonnensystem:Merksatz,Sauerstoff:Lunge,Periodensystem:Kürzel,Skelett:Biologieraum,Herz:Takt,Gehirn:Walnuss,Blutgruppe:Buchstabe,Impfung:Pflaster,Bakterien:Türklinke,Kontinent:Schollen,Hauptstadt:Quiz,Äquator:Gürtel,Nordpol:Nadel,Zeitzone:Jetlag,Demokratie:Kreuzchen,König:Schach,Wikinger:Helm,Steinzeit:Höhlenbild,Pharao:Fluch,Gladiator:Daumen,Buchdruck:Mainz,Dampfmaschine:Kessel,Erfindung:Geistesblitz,Relativitätstheorie:Zunge,Zahl Pi:Endlos,Wurzel:Zahnarzt,Primzahl:Einzelgänger,Dreisatz:Markt,Stundenplan:Freistunde,Vertretungsstunde:Film,Schulbus:Hintere Reihe,Schultüte:Zahnlücke,Note Sechs:Unterschrift,Bundestag:Kuppel,Euro:Umrechnen,Olympia:Ringe,Nobelpreis:Dynamit,Weltraum:Stille,Internet:Kabel`,
+'Influencer':`Sido:Maske,Cro:Panda,Mark Forster:Kappe,Lena Meyer-Landrut:Satellit,Nena:Luftballons,Udo Lindenberg:Hotel,Herbert Grönemeyer:Bochum,Til Schweiger:Nuscheln,Matthias Schweighöfer:Grinsen,Elyas M'Barek:Lehrer,Bully Herbig:Westernparodie,Otto Waalkes:Ostfriesland,Joko Winterscheidt:Wette,Klaas Heufer-Umlauf:Duell,Barbara Schöneberger:Moderation,Daniela Katzenberger:Augenbrauen,Verona Pooth:Spinat,Sophia Thomalla:Tattoo,Toni Kroos:Präzision,Manuel Neuer:Reklamierarm,Thomas Müller:Weiden,Jürgen Klopp:Zähne,Michael Schumacher:Kerpen,Boris Becker:Hecht,Dirk Nowitzki:Würzburg,Michael Jackson:Handschuh,Elvis Presley:Hüfte,Madonna:Spitzen-BH,Lady Gaga:Fleischkleid,Ariana Grande:Pferdeschwanz,Harry Styles:Perlenkette,Dua Lipa:Albanien,Shakira:Hüften,Bruno Mars:Hut,Eminem:Spaghetti,Snoop Dogg:Nebel,Drake:Eule,Kanye West:Unterbrechung,Brad Pitt:Altern,Leonardo DiCaprio:Eisberg,Tom Cruise:Stunt,Johnny Depp:Kajal,Angelina Jolie:Adoption,Will Smith:Ohrfeige,Keanu Reeves:Parkbank,Jackie Chan:Leiter,Arnold Schwarzenegger:Steiermark,Gordon Ramsay:Sandwich,Zach King:Schnitt,Bella Poarch:Kopfwackeln`,
+'Berufe':`Chirurg:Nähen,Hebamme:Wehen,Optiker:Buchstabentafel,Physiotherapeut:Hausaufgaben,Psychologe:Couch,Masseur:Knoten,Kosmetikerin:Gurkenscheiben,Schneider:Maßband,Schuster:Leisten,Goldschmied:Lupe,Uhrmacher:Pinzette,Glaser:Vater,Dachdecker:Schwindelfrei,Fliesenleger:Fuge,Architekt:Modell,Ingenieur:Berechnung,Kranführer:Thermoskanne,Baggerfahrer:Kinderaugen,LKW-Fahrer:Rastplatz,Taxifahrer:Umweg,Fahrlehrer:Zweitpedal,Fischer:Latein,Jäger:Grün,Winzer:Lese,Braumeister:Reinheit,Konditor:Spritzbeutel,Barkeeper:Zuhören,Makler:Besichtigung,Steuerberater:Ordner,Sekretär:Vorzimmer,Verkäufer:Umtausch,Kassierer:Piepen,Manager:Meeting,Unternehmer:Risiko,Politiker:Versprechen,Soldat:Stiefel,Zöllner:Koffer,Pfarrer:Kanzel,Wissenschaftler:Kittel,Archäologe:Pinsel,Pilzberater:Korb,Model:Laufsteg,Regisseur:Stuhl,Dirigent:Stab,Autor:Blockade,Übersetzer:Zwischentöne,Influencer:Rabattcode,Gamedesigner:Level,Rettungsschwimmer:Boje,Stuntman:Matratze`,
+'Orte':`Wohnzimmer:Fernbedienung,Küche:Partytreff,Badezimmer:Besetzt,Keller:Konserven,Dachboden:Kiste,Garage:Gründer,Balkon:Kraftwerk,Büro:Drehstuhl,Fabrik:Schicht,Hafen:Kran,Markt:Schreien,Bäckerei:Duft,Metzgerei:Scheibchen,Buchladen:Geschenkpapier,Spielzeugladen:Quengeln,Tierheim:Zweite Chance,Arztpraxis:Zeitschriften,Fundbüro:Schirme,Postfiliale:Schlange,Standesamt:Ringe,Gericht:Aufstehen,Planetarium:Liegesitz,Aquarium:Klopfverbot,Kletterhalle:Kreide,Bowlingbahn:Leihschuhe,Minigolfplatz:Windmühle,Eislaufbahn:Bande,Skipiste:Gips,Bergütte:Hüttenschuhe,Jugendherberge:Früchtetee,Wochenmarkt:Korb,Autokino:Scheibenwischer,Waschstraße:Leerlauf,Flohmarkt:Morgenstunde,Messe:Werbegeschenk,Konzerthalle:Ohrstöpsel,Oper:Fernglas,Tanzschule:Füße,Fahrschule:Bogen,Volksfest:Lebkuchenherz,Kreuzfahrtschiff:Buffet,U-Boot:Sehrohr,Raumstation:Schwerelos,Burg:Graben,Windmühle:Ritter,Steinbruch:Sprengung,Weinberg:Hanglage,Eiffelturm:Antrag,Kolosseum:Ruine,Freiheitsstatue:Fackel`,
+'Lebensmittel':`Lasagne:Schichten,Spaghetti:Aufwickeln,Risotto:Rühren,Knödel:Serviette,Spätzle:Brett,Maultaschen:Verstecken,Sauerkraut:Fass,Bratwurst:Stadion,Currywurst:Herbert,Gulasch:Aufwärmen,Frikadelle:Brötchenrest,Fischstäbchen:Kapitän,Lachs:Gegenstrom,Garnele:Puhlen,Steak:Daumentest,Speck:Mäuse,Salami:Taktik,Schinken:Ölgemälde,Quark:Unsinn,Sahne:Haube,Mozzarella:Büffel,Müsli:Rosinen,Haferflocken:Magen,Nudelsalat:Grillfest,Kartoffelbrei:Vulkan,Spinat:Matrose,Brokkoli:Bäumchen,Blumenkohl:Ohr,Mais:Kino,Erbsen:Prinzessin,Bohnen:Konzert,Kürbis:Kutsche,Zucchini:Nachbarschwemme,Aubergine:Emoji,Avocado:Reifezeit,Pfirsich:Flaum,Birne:Glühlampe,Traube:Fuchs,Kiwi:Neuseeland,Mango:Faser,Kokosnuss:Kopf,Nuss:Knacken,Lakritze:Schnecke,Keks:Glücksspruch,Donut:Polizist,Muffin:Förmchen,Tiramisu:Löffelbiskuit,Pudding:Haut,Zimtschnecke:Schweden,Lebkuchen:Hexe`};
+for(const k in N)W[k]+=','+N[k];
+const app=document.getElementById('app');
+const rnd=n=>Math.floor(Math.random()*n);
+let names='Spieler 1\nSpieler 2\nSpieler 3\nSpieler 4',cats=['Einfache Wörter'],count=1,used=new Set(),game;
+try{used=new Set(JSON.parse(localStorage.getItem('imp-used')||'[]'))}catch(e){}
+try{names=localStorage.getItem('imp-names')||names}catch(e){}
+
+function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+function show(...x){app.replaceChildren(...x);scrollTo(0,0)}
+function btn(text,fn){const b=el('button',text);b.onclick=fn;return b}
+function field(text,input){const l=el('label',text);l.append(input);return l}
+function select(opts,val){const s=el('select');opts.forEach(o=>s.add(new Option(o,o)));s.value=val;return s}
+
+function setup(){
+  const t=el('textarea');t.rows=6;t.value=names;
+  const c=el('fieldset'),n=select(['1','2','3'],String(count)),err=el('p','','bad');
+  c.append(el('legend','Kategorien (eine oder mehrere)'));
+  Object.keys(W).forEach(k=>{const l=el('label'),b=el('input');b.type='checkbox';b.value=k;b.checked=cats.includes(k);l.append(b,k);c.append(l)});
+  show(el('h1','Imposter'),el('p','Ein Handy, 3 bis 12 Personen. Wer kennt das Wort nicht?'),
+    field('Namen (einer pro Zeile)',t),c,field('Anzahl Imposter',n),err,
+    btn('Spiel starten',()=>{
+      const p=t.value.split('\n').map(s=>s.trim()).filter(Boolean);
+      names=t.value;cats=[...c.querySelectorAll('input:checked')].map(b=>b.value);count=+n.value;
+      if(!cats.length){err.textContent='Bitte mindestens eine Kategorie wählen.';return}
+      if(p.length<3||p.length>12){err.textContent='Bitte 3 bis 12 Namen eintragen.';return}
+      if(count*2>=p.length){err.textContent='Zu viele Imposter für diese Runde.';return}
+      try{localStorage.setItem('imp-names',names)}catch(e){}
+      const all=cats.flatMap(k=>W[k].split(',').map(x=>{const [word,tip]=x.split(':');return{k,word,tip,id:k+'|'+word}})),imp=new Set();
+      let pool=all.filter(x=>!used.has(x.id));
+      if(!pool.length){all.forEach(x=>used.delete(x.id));pool=all}
+      const pick=pool[rnd(pool.length)];used.add(pick.id);
+      try{localStorage.setItem('imp-used',JSON.stringify([...used]))}catch(e){}
+      while(imp.size<count)imp.add(rnd(p.length));
+      game={p,...pick,imp,i:0};pass();
+    }));
+}
+function pass(){
+  const {p,i,imp,word,k,tip}=game;
+  const card=el('button','','secret');
+  const hidden=()=>card.replaceChildren(el('b','Gedrückt halten'),el('span','Nur du darfst schauen'));
+  const next=btn(i+1<p.length?'Weitergeben':'Alle haben geschaut',()=>{++game.i<p.length?pass():talk()});
+  next.disabled=true;
+  const open=()=>{next.disabled=false;
+    imp.has(i)?card.replaceChildren(el('b','Du bist der Imposter','bad'),el('span','Dein Tipp: '+tip))
+      :card.replaceChildren(el('span',k),el('b',word))};
+  card.onpointerdown=open;
+  card.onpointerup=card.onpointercancel=card.onpointerleave=hidden;
+  card.onkeydown=e=>{if(e.key===' '||e.key==='Enter')open()};
+  card.onkeyup=hidden;
+  card.oncontextmenu=e=>e.preventDefault();
+  hidden();
+  show(el('h2',p[i]),el('p','Nimm das Handy. Loslassen versteckt die Karte wieder.'),card,next);
+}
+function talk(){
+  const {p}=game;
+  show(el('h2',p[rnd(p.length)]+' fängt an'),
+    el('p','Reihum sagt jeder ein Wort, das zum geheimen Wort passt. Danach diskutiert ihr und stimmt ab, wer der Imposter ist.'),
+    btn('Auflösen',result));
+}
+function result(){
+  const {p,imp,word}=game;
+  show(el('p',imp.size>1?'Die Imposter waren':'Der Imposter war'),el('h1',[...imp].map(i=>p[i]).join(', '),'bad'),
+    el('h2','Das Wort: '+word),btn('Neue Runde',setup));
+}
+setup();
+</script>
+</body>
+</html>
